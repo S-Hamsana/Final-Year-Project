@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideSync - Profile</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Notification -->
+  <div id="notification" class="notification hidden">
+    <i id="notifIcon" class="fa-solid fa-circle-info"></i>
+    <span id="notificationText"></span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a class="nav-logo" href="/">
+        <i class="fas fa-route"></i>
+        <span>RideSync</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="/" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="/autowait" class="nav-link"><i class="fa-solid fa-car"></i> My Rides</a>
+        <a href="/profile" class="nav-link active"><i class="fa-solid fa-user"></i> Profile</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="profile-card" id="meCard">
+      <div class="avatar"><i class="fa-solid fa-user"></i></div>
+      <div class="me">
+        <h2 id="meName">Loading…</h2>
+        <div class="meEmail" id="meEmail"></div>
+        <div class="chips">
+          <span class="chip" id="meGender"></span>
+          <span class="chip" id="meAge"></span>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="/autowait"><i class="fa-solid fa-plus"></i> Book Ride</a>
+    </div>
+
+    <div class="history-card">
+      <div class="history-top">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Ride History</h3>
+        <button class="btn btn-outline" id="refreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+
+      <div id="historyList" class="history-list"></div>
+      <div id="emptyState" class="empty hidden">
+        No rides yet. Book your first ride from <a href="/autowait">My Rides</a>.
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="fas fa-route"></i>
+        <span>RideSync</span>
+        <p>Your journey, perfectly synced.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Safety</a>
+          <a href="#">Contact</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 RideSync. All rights reserved.</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='profile.js') }}"></script>
+</body>
+</html>

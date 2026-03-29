@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideSync - Smart Ride Sharing</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='dash.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Notification -->
+  <div id="notification" class="notification hidden">
+    <span id="notificationText"></span>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-route"></i>
+        <span>RideSync</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="/profile" class="nav-link" id="navProfile">Profile</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="navLoginBtn">Login</button>
+        <button class="btn btn-primary" id="navRegisterBtn">Sign Up</button>
+        <button class="btn btn-primary hidden" id="navLogoutBtn">Logout</button>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Your Journey, <span class="gradient-text">Perfectly Synced</span></h1>
+                <p class="hero-subtitle">Connect with fellow travelers heading your way. Save money, reduce carbon footprint, and make new friends on every ride.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-large btn-primary" id="heroBookBtn">Book a Ride</button>
+                    <button class="btn btn-large btn-outline" id="heroLearnBtn">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='7372901_3643906.jpg') }}" alt="RideSync" width="600" height="600">
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose RideSync?</h2>
+                <p class="section-subtitle">Experience the future of ride-sharing with our intelligent platform</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3 class="feature-title">Smart Waitlist</h3>
+                    <p class="feature-description">Our automated queue system ensures fair seat allocation and real-time updates for every route.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h3 class="feature-title">Fair Pricing</h3>
+                    <p class="feature-description">Transparent cost-sharing logic that calculates fair splits based on distance and fuel consumption.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 class="feature-title">Eco-Friendly</h3>
+                    <p class="feature-description">Reduce your carbon footprint by filling empty seats. Track your environmental impact with every ride.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="feature-title">Buddy Preferences</h3>
+                    <p class="feature-description">Safety first. Choose travel companions based on gender preferences and verified community ratings.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="feature-title">Safe & Secure</h3>
+                    <p class="feature-description">Verified user profiles and real-time tracking provide peace of mind throughout your journey.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3 class="feature-title">Real-time Matching</h3>
+                    <p class="feature-description">Our AI continuously scans for the best route overlaps to find your perfect travel match instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Get started with RideSync in just a few simple steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Sign Up</h3>
+                        <p class="step-description">Create your account using phone OTP or Gmail. Complete your profile with preferences.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Book Your Ride</h3>
+                        <p class="step-description">Enter your source, destination, date, time, and ride preferences.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Get Matched</h3>
+                        <p class="step-description">Our smart engine finds the best rides matching your criteria within seconds.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Ride &amp; Pay</h3>
+                        <p class="step-description">Join your ride, enjoy the journey, and pay securely at the end.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+     
+  <!-- AUTH SECTION -->
+<section class="auth-section hidden" id="authSection">
+  <div class="auth-container">
+
+    <!-- LOGIN CARD (EMAIL ONLY) -->
+    <div class="auth-card hidden" id="loginCard">
+      <button class="close-btn">×</button>
+      <h2 class="auth-title">Login</h2>
+      <p class="auth-subtitle">Enter your registered email to receive OTP</p>
+
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="yourname@gmail.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="sendOtpBtn">Send OTP</button>
+      </form>
+    </div>
+
+    <!-- SIGNUP CARD (FULL DETAILS, NO OTP HERE) -->
+    <div class="auth-card hidden" id="signupCard">
+      <button class="close-btn">×</button>
+      <h2 class="auth-title">Sign Up</h2>
+      <p class="auth-subtitle">Create your account (OTP will be asked at Login)</p>
+
+      <form class="auth-form" id="signupForm">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="signupEmail" placeholder="yourname@gmail.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="signupName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Age</label>
+          <input type="number" class="form-input" id="signupAge" min="18" max="100" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Gender</label>
+          <select class="form-input" id="signupGender" required>
+            <option value="">Select gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+    </div>
+
+    <!-- OTP CARD (LOGIN ONLY) -->
+    <div class="auth-card hidden" id="otpCard">
+      <button class="close-btn">×</button>
+      <h2 class="auth-title">Verify Email</h2>
+      <p class="auth-subtitle">Enter the 6-digit code sent to your inbox</p>
+
+      <form class="auth-form" id="otpForm">
+        <div class="otp-inputs">
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Verify OTP</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-route"></i>
+                        <span>RideSync</span>
+                    </div>
+                    <p class="footer-description">Your journey, perfectly synced. Connect with fellow travelers and make every ride count.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Safety</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 RideSync. All rights reserved.</p>
+            </div>
+
+            <div class="chatbot-container">
+                <button id="chatbot-toggle" class="chatbot-toggle">
+                    <i class="fas fa-comment-dots"></i>
+                </button>
+                <div id="chatbot-window" class="chatbot-window hidden">
+                    <div class="chatbot-header">
+                        <h4>RideSync Assistant</h4>
+                        <button id="chatbot-close" class="btn-icon"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message bot-message">Hello! I'm your RideSync assistant. How can I help you today?</div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chat-input-field" placeholder="Type your message...">
+                        <button id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+  <script>
+    // OTP auto-focus movement (keep)
+    document.querySelectorAll('.otp-input').forEach((input, index, array) => {
+      input.addEventListener('input', () => {
+        if (input.value.length === 1 && index < array.length - 1) array[index + 1].focus();
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && input.value.length === 0 && index > 0) array[index - 1].focus();
+      });
+    });
+
+    // Booking guard
+    document.getElementById("heroBookBtn").addEventListener("click", function() {
+      const isLoggedIn = !!localStorage.getItem("ridesyncUserId");
+      if (isLoggedIn) {
+        window.location.href = "/autowait";
+      } else {
+        alert("Please Sign Up or Login to book a ride!");
+        document.getElementById('navLoginBtn').click();
+      }
+    });
+  </script>
+
+</body>
+</html>

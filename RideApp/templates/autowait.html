@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideSync - Book Ride</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='autowaitlist.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Notification -->
+  <div id="notification" class="notification hidden">
+    <i id="notifIcon" class="fa-solid fa-circle-info"></i>
+    <span id="notificationText"></span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a class="nav-logo" href="/">
+        <i class="fas fa-route"></i>
+        <span>RideSync</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="/" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="/autowait" class="nav-link active"><i class="fa-solid fa-car"></i> My Rides</a>
+        <a href="/profile" class="nav-link"><i class="fa-solid fa-user"></i> Profile</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-card">
+      <h1 id="heroTitle">Find Your Perfect Ride Match</h1>
+      <p>Save money, reduce carbon footprint, and make new friends.</p>
+    </div>
+  </section>
+
+  <!-- Booking Card -->
+  <main class="main">
+    <div class="booking-card">
+      <h2 class="booking-title">Book Your Ride</h2>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="soloTab">Solo Ride</button>
+        <button class="tab-btn" data-tab="sharedTab">Shared Ride</button>
+      </div>
+
+      <!-- SOLO FORM -->
+      <div class="tab-content active" id="soloTab">
+        <form id="solo-form" class="ride-form">
+          <label>Pickup Location</label>
+          <select name="pickup" required>
+            <option value="">Select pickup location</option>
+            {% for loc in locations %}
+              <option value="{{ loc.id }}">{{ loc.name }}</option>
+            {% endfor %}
+          </select>
+
+          <label>Drop-off Location</label>
+          <select name="dropoff" required>
+            <option value="">Select drop-off location</option>
+            {% for loc in locations %}
+              <option value="{{ loc.id }}">{{ loc.name }}</option>
+            {% endfor %}
+          </select>
+
+          <div class="grid-2">
+            <div>
+              <label>Date</label>
+              <input type="date" name="date" required />
+            </div>
+            <div>
+              <label>Time</label>
+              <input type="time" name="time" required />
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit">Book Solo Ride</button>
+        </form>
+      </div>
+
+      <!-- SHARED FORM -->
+      <div class="tab-content" id="sharedTab">
+        <form id="shared-form" class="ride-form">
+          <label>Pickup Location</label>
+          <select name="pickup" required>
+            <option value="">Select pickup location</option>
+            {% for loc in locations %}
+              <option value="{{ loc.id }}">{{ loc.name }}</option>
+            {% endfor %}
+          </select>
+
+          <label>Drop-off Location</label>
+          <select name="dropoff" required>
+            <option value="">Select drop-off location</option>
+            {% for loc in locations %}
+              <option value="{{ loc.id }}">{{ loc.name }}</option>
+            {% endfor %}
+          </select>
+
+          <div class="grid-2">
+            <div>
+              <label>Date</label>
+              <input type="date" name="date" required />
+            </div>
+            <div>
+              <label>Time</label>
+              <input type="time" name="time" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>Passengers</label>
+              <input type="number" name="passengers" min="1" max="3" value="1" />
+            </div>
+            <div>
+              <label>Buddy Preference</label>
+              <select name="buddy-preference">
+                <option value="any">Any (Recommended)</option>
+                <option value="male">Male only</option>
+                <option value="female">Female only</option>
+                <option value="same-age">Same age (±3)</option>
+                <option value="none">No preference</option>
+              </select>
+            </div>
+          </div>
+
+         <button class="btn btn-primary btn-full" type="submit">Find Shared Ride</button>
+</form>
+
+<!-- Spinner / searching box (keep this) -->
+<div class="wait-hint" id="waitHint" style="display:none;">
+  <div class="spinner"></div>
+  <div>
+    <div style="font-weight:900;">Searching for a match…</div>
+    <div class="muted">We’ll check for up to 30 minutes.</div>
+  </div>
+</div>
+
+<!-- Decision panel (MUST be outside waitHint) -->
+<div class="decision-panel" id="decisionPanel" style="display:none;">
+  <div class="decision-title">
+    <i class="fa-solid fa-circle-info"></i>
+    No immediate match found
+  </div>
+  <div class="decision-sub">
+    You can wait up to <b>30 minutes</b> while we keep searching, or switch to a solo ride now.
+  </div>
+
+  <div class="decision-actions">
+    <button class="btn btn-primary" id="wait30Btn" type="button">
+      <i class="fa-solid fa-hourglass-half"></i> Wait 30 mins
+    </button>
+
+    <button class="btn btn-outline" id="switchSoloBtn" type="button">
+      <i class="fa-solid fa-user"></i> Book Solo Instead
+    </button>
+  </div>
+</div>
+
+  </main>
+
+  <!-- MATCH MODAL -->
+  <div class="modal hidden" id="matchModal">
+    <div class="modal-card">
+      <h3><i class="fa-solid fa-users"></i> Buddy Found!</h3>
+      <p id="matchText" class="modal-text"></p>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="rejectMatchBtn">Reject</button>
+        <button class="btn btn-primary" id="acceptMatchBtn">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal hidden" id="paymentModal">
+    <div class="modal-card">
+      <h3><i class="fa-solid fa-indian-rupee-sign"></i> Payment</h3>
+      <p class="modal-text" id="paymentText"></p>
+
+      <div class="upi-box">
+        <div class="upi-row">
+          <span>UPI ID</span>
+          <strong>ridesync@demo</strong>
+        </div>
+        <div class="upi-row">
+          <span>Amount</span>
+          <strong id="paymentAmount">₹0</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelPaymentBtn">Cancel</button>
+        <button class="btn btn-primary" id="payNowBtn">Pay Now (Dummy)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RATING MODAL -->
+  <div class="modal hidden" id="ratingModal">
+    <div class="modal-card">
+      <h3><i class="fa-solid fa-star"></i> Rate Your Ride</h3>
+      <p class="modal-text">Tap to rate (1 to 5)</p>
+
+      <div class="stars" id="stars">
+        <i class="fa-solid fa-star star" data-v="1"></i>
+        <i class="fa-solid fa-star star" data-v="2"></i>
+        <i class="fa-solid fa-star star" data-v="3"></i>
+        <i class="fa-solid fa-star star" data-v="4"></i>
+        <i class="fa-solid fa-star star" data-v="5"></i>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="skipRatingBtn">Skip</button>
+        <button class="btn btn-primary" id="submitRatingBtn" disabled>Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="fas fa-route"></i>
+        <span>RideSync</span>
+        <p>Your journey, perfectly synced.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Safety</a>
+          <a href="#">Contact</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 RideSync. All rights reserved.</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='autowait.js') }}"></script>
+</body>
+</html>
